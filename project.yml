@@ -1,0 +1,129 @@
+name: VoxAI
+options:
+  bundleIdPrefix: com.tenx
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: zh-Hans
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_STRICT_CONCURRENCY: minimal
+    DEVELOPMENT_TEAM: 84PVDPSH2W
+    CODE_STYLE_GUIDE: SwiftUI
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: NO
+    INFOPLIST_FILE: Resources/Info.plist
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    ENABLE_PREVIEWS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+configs:
+  Debug: debug
+  Release: release
+configFiles:
+  Debug: Configs/Debug.xcconfig
+  Release: Configs/Release.xcconfig
+targets:
+  VoxAI:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources
+      - path: Resources
+        excludes:
+          - "Info.plist"
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: VoxAI
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: auroraDeep
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - audio
+        NSMicrophoneUsageDescription: "VoxAI 需要麦克风权限来识别你的语音输入。你的录音仅在本地处理或直接发送给你配置的 AI 提供商，不会被存储到我们的服务器。"
+        NSSpeechRecognitionUsageDescription: "VoxAI 使用苹果语音识别服务将你说的话转写为文字，发送给你配置的 AI 提供商以获取回复。"
+        ITSAppUsesNonExemptEncryption: false
+        UIUserInterfaceStyle: Dark
+        LSApplicationCategoryType: public.app-category.productivity
+        CFBundleLocalizations:
+          - zh-Hans
+          - en
+        UIRequiredDeviceCapabilities:
+          - arm64
+          - microphone
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+          NSExceptionDomains:
+            api.openai.com:
+              NSIncludesSubdomains: true
+              NSExceptionRequiresForwardSecrecy: false
+            api.anthropic.com:
+              NSIncludesSubdomains: true
+              NSExceptionRequiresForwardSecrecy: false
+            api.deepseek.com:
+              NSIncludesSubdomains: true
+              NSExceptionRequiresForwardSecrecy: false
+            open.bigmodel.cn:
+              NSIncludesSubdomains: true
+              NSExceptionRequiresForwardSecrecy: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tenx.voxai
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_BITCODE: NO
+  VoxAITests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests
+    dependencies:
+      - target: VoxAI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tenx.voxai.tests
+        CODE_SIGN_STYLE: Automatic
+  VoxAIUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: VoxAIUITests
+        excludes:
+          - "**/.DS_Store"
+    dependencies:
+      - target: VoxAI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tenx.voxai.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+schemes:
+  VoxAI:
+    build:
+      targets:
+        VoxAI: all
+        VoxAITests: [test]
+        VoxAIUITests: [test]
+    test:
+      targets:
+        - VoxAITests
+        - VoxAIUITests
+      gatherCoverageData: true
+      coverageTargets:
+        - VoxAI
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,10 @@
+// Release.xcconfig — VoxAI Release 构建设置
+#include? "$(HOME)/.claude/skills/ios-config.local.xcconfig"
+
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+SWIFT_OPTIMIZATION_LEVEL = -O
+SWIFT_ACTIVE_COMPILATION_CONDITIONS =
+ENABLE_TESTABILITY = NO
+ONLY_ACTIVE_ARCH = NO
+VALIDATE_PRODUCT = YES
+STRIP_INSTALLED_PRODUCT = YES
